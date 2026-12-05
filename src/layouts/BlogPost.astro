@@ -38,7 +38,7 @@ const stars = Array.from({ length: 40 }).map(() => {
 <main class="relative z-30 min-h-dvh scroll-smooth">
   <article class="flex min-h-dvh flex-col justify-between space-y-12">
     <div
-      class="relative flex flex-col items-center justify-center space-y-6 pt-12 pb-8 text-center"
+      class="relative flex flex-col items-center justify-center space-y-6 overflow-x-clip pt-12 pb-8 text-center"
     >
       {/* Scattered Galaxy Stars behind the header */}
       <div
@@ -89,7 +89,9 @@ const stars = Array.from({ length: 40 }).map(() => {
           <Image
             src={heroImage}
             alt={heroImageAlt}
-            class={heroImageFullWidth ? "w-full" : "max-w-2xl"}
+            class={
+              heroImageFullWidth ? "h-auto w-full" : "h-auto w-full max-w-2xl"
+            }
           />
           {heroImageAlt && (
             <PhotoMeta
@@ -104,7 +106,7 @@ const stars = Array.from({ length: 40 }).map(() => {
 
     <div
       id="content"
-      class="post-content space-y-10 px-4 text-zinc-900 dark:text-zinc-200"
+      class="post-content space-y-10 text-zinc-900 sm:px-4 dark:text-zinc-200"
     >
       <slot />
     </div>
