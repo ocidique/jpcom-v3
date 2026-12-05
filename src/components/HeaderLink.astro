@@ -6,7 +6,7 @@ type Props = HTMLAttributes<"a">;
 const {
   href,
   class:
-    className = "font-mono text-zinc-900 dark:text-zinc-200 hover:text-orange-500 dark:hover:text-orange-500 px-3 py-2 rounded-md text-2sm lowercase",
+    className = "inline-flex min-h-11 items-center font-mono text-zinc-900 dark:text-zinc-200 hover:text-orange-500 dark:hover:text-orange-500 px-3 rounded-md lowercase",
   ...props
 } = Astro.props;
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, "");
@@ -14,6 +14,11 @@ const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === "/" + (subpath?.[0] || "");
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a
+  href={href}
+  class:list={[className, { active: isActive }]}
+  aria-current={isActive ? "page" : undefined}
+  {...props}
+>
   <slot />
 </a>
