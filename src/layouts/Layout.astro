@@ -53,7 +53,7 @@ const stars = Array.from({ length: 150 }).map(() => ({
       })();
     </script>
   </head>
-  <body class="relative flex min-h-screen flex-col">
+  <body class="relative flex min-h-dvh flex-col">
     <div
       class={`fixed inset-0 -z-30 bg-linear-to-b transition-colors duration-1000 dark:from-[#050510] dark:via-[#0a0a1a] dark:to-[#1a1230] ${
         showBackground ? "from-sky-400 to-sky-200" : "from-zinc-50 to-zinc-200"
@@ -453,8 +453,10 @@ const stars = Array.from({ length: 150 }).map(() => ({
         </>
       )
     }
-    <Header showLogo={!showBackground} showLogo={showLogo} />
-    <main class="mx-auto w-full max-w-screen-2xl flex-1 p-10">
+    <Header showLogo={showLogo} />
+    <main
+      class="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-10 sm:px-6 lg:px-10"
+    >
       <slot />
     </main>
     {showFooter && <Footer />}
