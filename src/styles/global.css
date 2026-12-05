@@ -28,36 +28,42 @@
     font-family: "Poppins";
     font-weight: 400;
     src: url(../fonts/Poppins-Regular.ttf) format("truetype");
+    font-display: swap;
   }
 
   @font-face {
     font-family: "Poppins";
     font-weight: 500;
     src: url(../fonts/Poppins-Medium.ttf) format("truetype");
+    font-display: swap;
   }
 
   @font-face {
     font-family: "Poppins";
     font-weight: 600;
     src: url(../fonts/Poppins-SemiBold.ttf) format("truetype");
+    font-display: swap;
   }
 
   @font-face {
     font-family: "Roboto Mono";
     font-weight: 400;
     src: url(../fonts/RobotoMono-Regular.ttf) format("truetype");
+    font-display: swap;
   }
 
   @font-face {
     font-family: "Roboto Mono";
     font-weight: 500;
     src: url(../fonts/RobotoMono-Medium.ttf) format("truetype");
+    font-display: swap;
   }
 
   @font-face {
     font-family: "Lavishly Yours";
     font-weight: 400;
     src: url(../fonts/LavishlyYours-Regular.ttf) format("truetype");
+    font-display: swap;
   }
 }
 
@@ -109,14 +115,26 @@
 }
 
 @theme {
-  --font-cursive: "Lavishly Yours", "sans-serif";
+  --font-cursive: "Lavishly Yours", cursive;
   --color-one-dark: #21252b;
-  --font-sans: "Poppins", "sans-serif";
+  --font-sans: "Poppins", sans-serif;
 }
 
 /* Navigation */
 nav a.active {
 	@apply text-orange-500 underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
 }
 
 /* Frontpage background */
