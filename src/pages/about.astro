@@ -20,109 +20,124 @@ const stars = Array.from({ length: 40 }).map(() => {
 <Layout title="About" description="Lorem ipsum dolor sit amet">
   <div class="mx-auto max-w-4xl">
     <div class="mt-16 flex flex-col lg:my-24 lg:flex-row lg:space-x-32">
-      <div class="relative h-80 w-full md:w-2/5">
+      <div class="relative h-72 w-full sm:h-80 lg:w-2/5">
         <div
-          class="absolute z-30"
-          style={{
-            width: "200px",
-            height: "200px",
-            transform: "rotate(-30deg)",
-          }}
+          id="about-art"
+          class="absolute top-0 left-1/2 h-80 w-[22rem] origin-top -translate-x-1/2 scale-[0.8] sm:scale-100 lg:left-0 lg:translate-x-0"
         >
-          <svg viewBox="0 0 200 200" class="h-full w-full">
-            <rect
-              x="2"
-              y="2"
-              width="196"
-              height="196"
-              fill="none"
-              class="stroke-slate-500/40 dark:stroke-slate-400/40"
-              stroke-width="1.5"
-              stroke-dasharray="4 6"></rect>
-          </svg>
-        </div>
+          <div
+            class="absolute z-30"
+            style={{
+              width: "200px",
+              height: "200px",
+              transform: "rotate(-30deg)",
+            }}
+          >
+            <svg viewBox="0 0 200 200" class="h-full w-full">
+              <rect
+                x="2"
+                y="2"
+                width="196"
+                height="196"
+                fill="none"
+                class="stroke-slate-500/40 dark:stroke-slate-400/40"
+                stroke-width="1.5"
+                stroke-dasharray="4 6"></rect>
+            </svg>
+          </div>
 
-        <div
-          class="absolute z-20"
-          style={{
-            top: "50px",
-            left: "130px",
-            transform: "rotate(-130deg)",
-            width: "200px",
-            height: "170px",
-          }}
-        >
-          <svg viewBox="0 0 200 170" class="h-full w-full">
-            <polygon
-              points="100,2 198,168 2,168"
-              fill="none"
-              class="stroke-slate-500/40 dark:stroke-slate-400/40"
-              stroke-width="1.5"
-              stroke-dasharray="4 6"></polygon>
-          </svg>
-        </div>
-        <div class="absolute z-10" style={{ top: "150px", left: "100px" }}>
-          <svg width="160" height="160" viewBox="0 0 160 160">
-            <circle
-              cx="80"
-              cy="80"
-              r="78"
-              fill="none"
-              class="stroke-slate-500/40 dark:stroke-slate-400/40"
-              stroke-width="1.5"
-              stroke-dasharray="4 6"></circle>
-          </svg>
-        </div>
+          <div
+            class="absolute z-20"
+            style={{
+              top: "50px",
+              left: "130px",
+              transform: "rotate(-130deg)",
+              width: "200px",
+              height: "170px",
+            }}
+          >
+            <svg viewBox="0 0 200 170" class="h-full w-full">
+              <polygon
+                points="100,2 198,168 2,168"
+                fill="none"
+                class="stroke-slate-500/40 dark:stroke-slate-400/40"
+                stroke-width="1.5"
+                stroke-dasharray="4 6"></polygon>
+            </svg>
+          </div>
+          <div class="absolute z-10" style={{ top: "150px", left: "100px" }}>
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle
+                cx="80"
+                cy="80"
+                r="78"
+                fill="none"
+                class="stroke-slate-500/40 dark:stroke-slate-400/40"
+                stroke-width="1.5"
+                stroke-dasharray="4 6"></circle>
+            </svg>
+          </div>
 
-        <!-- Scattered Galaxy Stars -->
-        <div
-          class="absolute z-10 origin-center animate-[spin_120s_linear_infinite]"
-          style={{ width: "300px", height: "300px", top: "0px", left: "30px" }}
-        >
-          {
-            stars.map((star) => (
+          <!-- Scattered Galaxy Stars -->
+          <div
+            class="absolute z-10 origin-center animate-[spin_120s_linear_infinite]"
+            style={{
+              width: "300px",
+              height: "300px",
+              top: "0px",
+              left: "30px",
+            }}
+          >
+            {
+              stars.map((star) => (
+                <div
+                  class="absolute rounded-full bg-slate-400 dark:bg-zinc-100"
+                  style={{
+                    top: star.top,
+                    left: star.left,
+                    width: `${star.size}px`,
+                    height: `${star.size}px`,
+                    opacity: star.opacity,
+                  }}
+                />
+              ))
+            }
+          </div>
+
+          <div
+            class="absolute z-40 shrink-0 transform rounded-full bg-linear-to-r from-[#6EE7B7] via-[#3B82F6] to-[#9333EA] p-1"
+            style={{
+              width: "180px",
+              height: "180px",
+              top: "50px",
+              left: "80px",
+            }}
+          >
+            <div class="relative h-full w-full overflow-hidden rounded-full">
               <div
-                class="absolute rounded-full bg-slate-400 dark:bg-zinc-100"
-                style={{
-                  top: star.top,
-                  left: star.left,
-                  width: `${star.size}px`,
-                  height: `${star.size}px`,
-                  opacity: star.opacity,
-                }}
+                id="profile-skeleton"
+                class="absolute inset-0 animate-pulse bg-slate-200 transition-opacity duration-500 dark:bg-zinc-700"
+              >
+              </div>
+              <Image
+                src={profileImage}
+                alt=""
+                width={360}
+                height={360}
+                class="h-full w-full rounded-full bg-slate-200 opacity-0 transition-opacity duration-500 dark:bg-zinc-800"
+                id="profile-image"
+                loading="eager"
+                fetchpriority="high"
+                aria-hidden="true"
               />
-            ))
-          }
-        </div>
-
-        <div
-          class="absolute z-40 shrink-0 transform rounded-full bg-linear-to-r from-[#6EE7B7] via-[#3B82F6] to-[#9333EA] p-1"
-          style={{ width: "180px", height: "180px", top: "50px", left: "80px" }}
-        >
-          <div class="relative h-full w-full overflow-hidden rounded-full">
-            <div
-              id="profile-skeleton"
-              class="absolute inset-0 animate-pulse bg-slate-200 transition-opacity duration-500 dark:bg-zinc-700"
-            >
             </div>
-            <Image
-              src={profileImage}
-              alt=""
-              width={360}
-              height={360}
-              class="h-full w-full rounded-full bg-slate-200 opacity-0 transition-opacity duration-500 dark:bg-zinc-800"
-              id="profile-image"
-              loading="eager"
-              fetchpriority="high"
-              aria-hidden="true"
-            />
           </div>
         </div>
       </div>
       <div
-        class="mt-12 w-full space-y-12 p-8 text-zinc-900 lg:w-3/5 lg:p-0 dark:text-zinc-200"
+        class="mt-4 w-full space-y-12 text-zinc-900 lg:mt-12 lg:w-3/5 dark:text-zinc-200"
       >
-        <h2 class="text-6xl font-medium dark:text-zinc-100">hello</h2>
+        <h1 class="text-6xl font-medium dark:text-zinc-100">hello</h1>
         <div class="flex flex-col space-y-6 text-lg">
           <p>
             My name is Juho Pekkala. I warmly thank you finding here and humbly
